@@ -1,8 +1,8 @@
-/* Import Tailwind (the whole lib) */
-@import "tailwindcss";
-
 /* Import Poppins from Google Fonts */
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+/* Import Tailwind (the whole lib) */
+@import "tailwindcss";
 
 /* Use @theme to define tokens for Tailwind’s utility generation */
 @theme {
@@ -19,9 +19,23 @@
   --color-heading: #3a3a3a;
 }
 
-/* Optionally, set global defaults using :root or html/body */
-html,
-body {
-  font-family: var(--font-sans);
+@layer base {
+  html,
+  body {
+    @apply font-sans;
+  }
+
+  h1 {
+    @apply text-primary text-4xl leading-tight font-bold md:text-5xl lg:text-[52px];
+  }
+
+  h2 {
+    @apply text-2xl font-bold text-[#333333] md:text-[32px];
+  }
 }
 
+/* Optionally, set global defaults using :root or html/body */
+
+.hero-img {
+  background-image: url(../src/assets/images/hero-bg.png);
+}
